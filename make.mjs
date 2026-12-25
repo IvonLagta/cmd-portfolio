@@ -21,9 +21,13 @@ HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Zustand, TanStack Query, No
 const CELL_W = 9;
 const CELL_H = 21;
 const COLS = 94;
-const LEFT = 12; // empty columns on both sides of the text
+const SIDE = 10; // how many letters wide each side strip is
+const LEFT = SIDE + 2;
 const WIDTH = COLS * CELL_W;
 
+const SYMBOLS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/\\|-+*=<>{}[]()#%&$@?!;:^~_";
+
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const escape = (ch) => ch.replace("&", "&amp;").replace("<", "&lt;");
 
 // ** switches bold on and off, like in Markdown
@@ -86,6 +90,21 @@ function drawText(letters) {
     .join("\n");
 }
 
+// Random letters down both sides
+function drawStrips(rows) {
+  const strips = [];
+  for (let row = 0; row < rows; row++) {
+    for (let i = 0; i < SIDE; i++) {
+      for (const col of [i, COLS - 1 - i]) {
+        if (Math.random() < i / SIDE) continue; // fewer letters closer to the text
+        const shade = pick(["dim", "dim", "dim", "mid", "mid", "lit"]);
+        strips.push(`<text class="${shade}" x="${(col + 0.5) * CELL_W}" y="${(row + 0.75) * CELL_H}">${escape(pick(SYMBOLS))}</text>`);
+      }
+    }
+  }
+  return strips.join("\n");
+}
+
 const { letters, rows } = layout();
 const height = rows * CELL_H;
 
@@ -95,8 +114,12 @@ text { font: 15px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospac
 .title { font-size: 30px; font-weight: 700; fill: #fff }
 .heading { font-weight: 700; fill: #3fb950 }
 .bold { font-weight: 700; fill: #fff }
+.dim { fill: #1d4429 }
+.mid { fill: #2a7d3e }
+.lit { fill: #56d364 }
 </style>
 <rect width="100%" height="100%" rx="6" fill="#0d1117"/>
+${drawStrips(rows)}
 <g class="letters">
 ${drawText(letters)}
 </g>
