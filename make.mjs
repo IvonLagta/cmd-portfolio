@@ -26,6 +26,8 @@ const LEFT = SIDE + 2;
 const WIDTH = COLS * CELL_W;
 
 const SYMBOLS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/\\|-+*=<>{}[]()#%&$@?!;:^~_";
+const FRAMES = 8;
+const HOLD = [0.25, 0.35, 0.45, 0.6, 0.8]; // seconds a letter stays before it changes
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const escape = (ch) => ch.replace("&", "&amp;").replace("<", "&lt;");
@@ -90,19 +92,38 @@ function drawText(letters) {
     .join("\n");
 }
 
-// Random letters down both sides
+// SVG images can't run scripts, so every strip layer is a small flipbook.
+// The layers turn their pages at different speeds, which hides the pattern.
 function drawStrips(rows) {
-  const strips = [];
+  const layers = HOLD.map((hold) => ({ hold, cells: [] }));
+
   for (let row = 0; row < rows; row++) {
     for (let i = 0; i < SIDE; i++) {
       for (const col of [i, COLS - 1 - i]) {
         if (Math.random() < i / SIDE) continue; // fewer letters closer to the text
-        const shade = pick(["dim", "dim", "dim", "mid", "mid", "lit"]);
-        strips.push(`<text class="${shade}" x="${(col + 0.5) * CELL_W}" y="${(row + 0.75) * CELL_H}">${escape(pick(SYMBOLS))}</text>`);
+        pick(layers).cells.push({ x: (col + 0.5) * CELL_W, y: (row + 0.75) * CELL_H });
       }
     }
   }
-  return strips.join("\n");
+
+  return layers
+    .map(({ hold, cells }) => {
+      const frames = Array.from({ length: FRAMES }, (_, n) => {
+        const shades = { dim: [], mid: [], lit: [] };
+        cells.forEach((cell) => shades[pick(["dim", "dim", "dim", "mid", "mid", "lit"])].push(cell));
+        const texts = Object.entries(shades)
+          .filter(([, list]) => list.length)
+          .map(([shade, list]) => {
+            const xs = list.map(({ x }) => x).join(" ");
+            const ys = list.map(({ y }) => y).join(" ");
+            const chars = list.map(() => escape(pick(SYMBOLS))).join("");
+            return `<text class="${shade}" x="${xs}" y="${ys}">${chars}</text>`;
+          });
+        return `<g class="frame" style="animation-duration:${(hold * FRAMES).toFixed(2)}s;animation-delay:${(-hold * n).toFixed(2)}s">${texts.join("")}</g>`;
+      });
+      return `<g>\n${frames.join("\n")}\n</g>`;
+    })
+    .join("\n");
 }
 
 const { letters, rows } = layout();
@@ -117,6 +138,11 @@ text { font: 15px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospac
 .dim { fill: #1d4429 }
 .mid { fill: #2a7d3e }
 .lit { fill: #56d364 }
+.frame { opacity: 0; animation: flip 2s step-end infinite }
+@keyframes flip {
+  from { opacity: 1 }
+  ${100 / FRAMES}% { opacity: 0 }
+}
 </style>
 <rect width="100%" height="100%" rx="6" fill="#0d1117"/>
 ${drawStrips(rows)}
