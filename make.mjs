@@ -31,7 +31,7 @@ const WIDTH = COLS * CELL_W;
 const GRAVITY = 1700; // pixels per second, every second
 const START = WIDTH + 100; // where they start, just outside the picture
 const NEXT_LETTER = 0.05; // seconds between two letters of a row
-const NEXT_ROW = 0.15; // seconds between two rows
+const NEXT_ROW = 0.17; // seconds between two rows, uneven so the rows don't march in step
 
 const SYMBOLS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/\\|-+*=<>{}[]()#%&$@?!;:^~_";
 const FRAMES = 8;
