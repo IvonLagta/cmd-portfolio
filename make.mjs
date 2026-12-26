@@ -29,6 +29,7 @@ const SYMBOLS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/
 const FRAMES = 8;
 const HOLD = [0.25, 0.35, 0.45, 0.6, 0.8]; // seconds a letter stays before it changes
 
+const random = (min, max) => min + Math.random() * (max - min);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const escape = (ch) => ch.replace("&", "&amp;").replace("<", "&lt;");
 
@@ -54,12 +55,14 @@ function wrap(letters, width) {
 function layout() {
   const letters = [];
   let row = 1.5;
+  let line = 0;
 
   const addLine = (list, indent = 0) => {
     list.forEach(({ ch, type }, i) => {
-      letters.push({ ch, type, x: (LEFT + indent + i + 0.5) * CELL_W, y: (row + 0.75) * CELL_H });
+      letters.push({ ch, type, line, x: (LEFT + indent + i + 0.5) * CELL_W, y: (row + 0.75) * CELL_H });
     });
     row++;
+    line++;
   };
 
   for (const source of TEXT.split("\n")) {
@@ -68,13 +71,14 @@ function layout() {
     } else if (source.startsWith("# ")) {
       // title letters are twice as big: two columns wide, two rows high
       [...source.slice(2)].forEach((ch, i) => {
-        letters.push({ ch, type: "title", x: (LEFT + i * 2 + 1) * CELL_W, y: (row + 1.4) * CELL_H });
+        letters.push({ ch, type: "title", line, x: (LEFT + i * 2 + 1) * CELL_W, y: (row + 1.4) * CELL_H });
       });
       row += 2;
+      line++;
     } else if (source.startsWith("## ")) {
       addLine([...source.slice(3)].map((ch) => ({ ch, type: "heading" })));
     } else if (source.startsWith("- ")) {
-      letters.push({ ch: "-", type: "heading", x: (LEFT + 0.5) * CELL_W, y: (row + 0.75) * CELL_H });
+      letters.push({ ch: "-", type: "heading", line, x: (LEFT + 0.5) * CELL_W, y: (row + 0.75) * CELL_H });
       wrap(parse(source.slice(2)), COLS - 2 * LEFT - 2).forEach((part) => addLine(part, 2));
     } else {
       wrap(parse(source), COLS - 2 * LEFT).forEach((part) => addLine(part));
@@ -85,9 +89,12 @@ function layout() {
 
 function drawText(letters) {
   return letters
-    .map(({ ch, type, x, y }) => {
+    .map(({ ch, type, line, x, y }) => {
+      const distance = Math.round(random(COLS - SIDE, COLS + 4) * CELL_W - x);
+      const time = (0.6 + distance / 900).toFixed(2);
+      const delay = (0.2 + line * 0.17 + (x / WIDTH) * 0.3 + random(0, 0.6)).toFixed(2);
       const name = type && ` class="${type}"`;
-      return `<text${name} x="${x}" y="${y.toFixed(1)}">${escape(ch)}</text>`;
+      return `<text${name} x="${x}" y="${y.toFixed(1)}" style="--d:${distance}px;animation-duration:${time}s;animation-delay:${delay}s">${escape(ch)}</text>`;
     })
     .join("\n");
 }
@@ -138,7 +145,13 @@ text { font: 15px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospac
 .dim { fill: #1d4429 }
 .mid { fill: #2a7d3e }
 .lit { fill: #56d364 }
+.letters text { animation: fall 1s cubic-bezier(.3, .2, .2, 1) both }
 .frame { opacity: 0; animation: flip 2s step-end infinite }
+@keyframes fall {
+  from { transform: translate(var(--d), calc(var(--d) * -.12)); opacity: 0; fill: #3fb950 }
+  12% { opacity: 1 }
+  80% { fill: #7ee787 }
+}
 @keyframes flip {
   from { opacity: 1 }
   ${100 / FRAMES}% { opacity: 0 }
