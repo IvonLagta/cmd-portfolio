@@ -154,11 +154,12 @@ text { font: 15px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospac
 .dim { fill: #1d4429 }
 .mid { fill: #2a7d3e }
 .lit { fill: #56d364 }
-.letters text { animation: fall 1s cubic-bezier(.33, 0, .67, .33) both }
+.letters text { stroke: #0d1117; stroke-width: 0; paint-order: stroke; animation: fall 1s cubic-bezier(.33, 0, .67, .33) both }
 .frame { opacity: 0; animation: flip 2s step-end infinite }
 @keyframes fall {
   from { transform: translateX(var(--d)) }
   from, 85% { fill: #7ee787 }
+  from, 97% { stroke-width: 9px }
 }
 @keyframes flip {
   from { opacity: 1 }
