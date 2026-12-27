@@ -31,7 +31,6 @@ const WIDTH = COLS * CELL_W;
 const GRAVITY = 1700; // pixels per second, every second
 const START = WIDTH + 100; // where they start, just outside the picture
 const NEXT_LETTER = 0.05; // seconds between two letters of a row
-const PIECE = 24; // a row is finished in pieces this many letters long
 const NEXT_ROW = 0.17; // seconds between two rows, uneven so the rows don't march in step
 
 const SYMBOLS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/\\|-+*=<>{}[]()#%&$@?!;:^~_";
@@ -97,36 +96,14 @@ function layout() {
   return { letters: letters.filter(({ ch }) => ch !== " "), rows: row + 1 };
 }
 
-// A piece of a row as one normal text. It is stretched to fill its cells exactly,
-// because every computer has a slightly different monospace font.
-function drawPiece(type, list) {
-  const size = type === "title" ? 2 : 1;
-  const chars = [];
-  for (const { ch, column } of list) chars[(column - list[0].column) / size] = escape(ch);
-  const text = Array.from(chars, (ch) => ch ?? " ").join("");
-  const width = chars.length * size * CELL_W;
-  const left = list[0].x - (size * CELL_W) / 2;
-  return `<text class="${type}" x="${left}" y="${list[0].y.toFixed(1)}" textLength="${width}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">${text}</text>`;
-}
-
-// To move on its own, a letter has to be its own element, and drawing hundreds of
-// those is slow. So once a piece of a row has landed, one normal text replaces it.
 function drawText(letters) {
-  const pieces = Object.groupBy(letters, ({ line, column }) => `${line}/${Math.floor(column / PIECE)}`);
-
-  return Object.values(pieces)
-    .map((piece) => {
-      let landed = 0;
-      const flying = piece.map(({ ch, type, line, column, x, y }) => {
-        const distance = START - x;
-        const time = Math.sqrt((2 * distance) / GRAVITY);
-        const delay = 0.2 + line * NEXT_ROW + column * NEXT_LETTER;
-        landed = Math.max(landed, delay + time);
-        return `<text class="${type}" x="${x}" y="${y.toFixed(1)}" style="--d:${distance}px;animation-duration:${time.toFixed(3)}s;animation-delay:${delay.toFixed(2)}s">${escape(ch)}</text>`;
-      });
-      const still = Object.entries(Object.groupBy(piece, ({ type }) => type)).map(([type, list]) => drawPiece(type, list));
-      const swapAt = `style="animation-delay:${(landed + 0.02).toFixed(2)}s"`;
-      return `<g class="flying" ${swapAt}>\n${flying.join("\n")}\n</g>\n<g class="landed" ${swapAt}>${still.join("")}</g>`;
+  return letters
+    .map(({ ch, type, line, column, x, y }) => {
+      const distance = START - x;
+      const time = Math.sqrt((2 * distance) / GRAVITY).toFixed(3);
+      const delay = (0.2 + line * NEXT_ROW + column * NEXT_LETTER).toFixed(2);
+      const name = type && ` class="${type}"`;
+      return `<text${name} x="${x}" y="${y.toFixed(1)}" style="--d:${distance}px;animation-duration:${time}s;animation-delay:${delay}s">${escape(ch)}</text>`;
     })
     .join("\n");
 }
@@ -177,18 +154,13 @@ text { font: 15px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospac
 .dim { fill: #1d4429 }
 .mid { fill: #2a7d3e }
 .lit { fill: #56d364 }
-.flying { animation: hide 0s forwards }
-.landed { animation: show 0s backwards }
-.landed text { text-anchor: start }
-.flying text { stroke: #0d1117; stroke-width: 0; paint-order: stroke; animation: fall 1s cubic-bezier(.33, 0, .67, .33) backwards }
+.letters text { stroke: #0d1117; stroke-width: 0; paint-order: stroke; animation: fall 1s cubic-bezier(.33, 0, .67, .33) both }
 .frame { opacity: 0; animation: flip 2s step-end infinite }
 @keyframes fall {
   from { transform: translateX(var(--d)) }
   from, 85% { fill: #7ee787 }
   from, 97% { stroke-width: 9px }
 }
-@keyframes hide { to { opacity: 0 } }
-@keyframes show { from { opacity: 0 } }
 @keyframes flip {
   from { opacity: 1 }
   ${100 / FRAMES}% { opacity: 0 }
