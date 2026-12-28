@@ -165,6 +165,10 @@ text { font: 15px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospac
   from { opacity: 1 }
   ${100 / FRAMES}% { opacity: 0 }
 }
+@media (prefers-reduced-motion: reduce) {
+  .letters text, .frame { animation: none }
+  .frame:first-child { opacity: 1 }
+}
 </style>
 <rect width="100%" height="100%" rx="6" fill="#0d1117"/>
 ${drawStrips(rows)}
