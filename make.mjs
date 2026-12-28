@@ -39,9 +39,10 @@ function wrap(letters, width) {
   const lines = [];
   while (letters.length > width) {
     let cut = width;
-    while (letters[cut].ch !== " ") cut--;
+    while (cut > 0 && letters[cut].ch !== " ") cut--;
+    if (cut === 0) cut = width; // one word longer than the row, so cut the word
     lines.push(letters.slice(0, cut));
-    letters = letters.slice(cut + 1);
+    letters = letters.slice(letters[cut].ch === " " ? cut + 1 : cut);
   }
   return [...lines, letters];
 }
