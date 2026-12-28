@@ -61,7 +61,7 @@ function layout() {
     line++;
   };
 
-  for (const source of TEXT.split("\n")) {
+  for (const source of TEXT.split(/\r?\n/)) {
     if (source === "") {
       row++;
     } else if (source.startsWith("# ")) {
