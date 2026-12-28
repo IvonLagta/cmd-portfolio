@@ -1,24 +1,12 @@
-// Draws banner.svg from the profile text.
+// Draws banner.svg from text.md.
 // Letters fall in from the right, one after another along their own row,
 // and both side strips keep changing.
 // Run: bun make.mjs (or node make.mjs)
 
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 
-const TEXT = `# Hi, I'm Ivan
-
-I'm looking for my first tech job in Ireland, in **QA and software testing** or **junior frontend development**. I studied in Dublin from 2022 to 2025, and I'll relocate from Genoa, Italy, for the job.
-
-I like using an app in ways nobody expects and finding what breaks. In a team project I found three faults in my own login form and fixed them in the code.
-
-- Completed the GoIT Fullstack bootcamp (about 970 hours, Nov 2025 – Jun 2026)
-- Raised a team project's Google PageSpeed Insights performance score from about 47 to 97–99
-- Use AI tools daily, including Claude Code and Codex
-- Learning Unreal Engine 5 and C++ on the side
-- Ukrainian and Russian (native), English (B2)
-
-## Tech stack
-HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Zustand, TanStack Query, Node.js, MongoDB, Vite, Git, Vercel`;
+const here = (name) => new URL(name, import.meta.url);
+const TEXT = readFileSync(here("text.md"), "utf8").trim();
 
 const CELL_W = 9;
 const CELL_H = 21;
@@ -178,5 +166,4 @@ ${drawText(letters)}
 </svg>
 `;
 
-const here = (name) => new URL(name, import.meta.url);
 writeFileSync(here("banner.svg"), svg);
