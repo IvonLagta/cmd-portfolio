@@ -1,0 +1,2 @@
+# make.mjs writes LF. Without this line, git on Windows shows every picture as changed after a run.
+*.svg text eol=lf

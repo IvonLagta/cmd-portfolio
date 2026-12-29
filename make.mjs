@@ -25,7 +25,13 @@ const SYMBOLS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/
 const FRAMES = 8;
 const HOLD = [0.25, 0.35, 0.45, 0.6, 0.8]; // seconds a letter stays before it changes
 
-const pick = (list) => list[Math.floor(Math.random() * list.length)];
+// Math.random() would change the whole picture on every run.
+// This one starts with the name of the picture, so git only shows real changes.
+let seed;
+const setSeed = (name) => (seed = [...name].reduce((sum, ch) => (sum * 31 + ch.charCodeAt(0)) % 2147483647, 7));
+const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+
+const pick = (list) => list[Math.floor(random() * list.length)];
 const escape = (ch) => ch.replace("&", "&amp;").replace("<", "&lt;");
 
 // ** switches bold on and off, like in Markdown
@@ -105,7 +111,7 @@ function drawStrips(rows) {
   for (let row = 0; row < rows; row++) {
     for (let i = 0; i < SIDE; i++) {
       for (const col of [i, COLS - 1 - i]) {
-        if (Math.random() < i / SIDE) continue; // fewer letters closer to the text
+        if (random() < i / SIDE) continue; // fewer letters closer to the text
         pick(layers).cells.push({ x: (col + 0.5) * CELL_W, y: (row + 0.75) * CELL_H });
       }
     }
@@ -131,6 +137,7 @@ function drawStrips(rows) {
     .join("\n");
 }
 
+setSeed("banner");
 const { letters, rows } = layout();
 const height = rows * CELL_H;
 
