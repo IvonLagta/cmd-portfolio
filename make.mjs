@@ -10,16 +10,16 @@ const TEXT = readFileSync(here("text.md"), "utf8").trim();
 
 const CELL_W = 9;
 const CELL_H = 21;
-const COLS = 94;
-const SIDE = 10; // how many letters wide each side strip is
-const LEFT = SIDE + 2;
-const WIDTH = COLS * CELL_W;
+
+// cols: letters in a row, side: how many of them belong to a side strip, gap: empty ones next to it,
+// nextRow: seconds between two rows, uneven so the rows don't march in step
+const SIZES = {
+  banner: { cols: 94, side: 10, gap: 2, nextRow: 0.17 },
+};
 
 // The letters fall to the left, so that is where gravity points
 const GRAVITY = 1700; // pixels per second, every second
-const START = WIDTH + 100; // where they start, just outside the picture
 const NEXT_LETTER = 0.05; // seconds between two letters of a row
-const NEXT_ROW = 0.17; // seconds between two rows, uneven so the rows don't march in step
 
 const SYMBOLS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/\\|-+*=<>{}[]()#%&$@?!;:^~_";
 const FRAMES = 8;
@@ -54,7 +54,9 @@ function wrap(letters, width) {
 }
 
 // Works out where every letter ends up
-function layout() {
+function layout({ cols, side, gap }) {
+  const left = side + gap;
+  const width = cols - 2 * left;
   const letters = [];
   let row = 1;
   let line = 0;
@@ -62,7 +64,7 @@ function layout() {
   const addLine = (list, indent = 0) => {
     list.forEach(({ ch, type }, i) => {
       const column = indent + i;
-      letters.push({ ch, type, line, column, x: (LEFT + column + 0.5) * CELL_W, y: (row + 0.75) * CELL_H });
+      letters.push({ ch, type, line, column, x: (left + column + 0.5) * CELL_W, y: (row + 0.75) * CELL_H });
     });
     row++;
     line++;
@@ -75,28 +77,29 @@ function layout() {
       // title letters are twice as big: two columns wide, two rows high
       [...source.slice(2)].forEach((ch, i) => {
         const column = i * 2;
-        letters.push({ ch, type: "title", line, column, x: (LEFT + column + 1) * CELL_W, y: (row + 1.4) * CELL_H });
+        letters.push({ ch, type: "title", line, column, x: (left + column + 1) * CELL_W, y: (row + 1.4) * CELL_H });
       });
       row += 2;
       line++;
     } else if (source.startsWith("## ")) {
       addLine([...source.slice(3)].map((ch) => ({ ch, type: "heading" })));
     } else if (source.startsWith("- ")) {
-      letters.push({ ch: "-", type: "heading", line, column: 0, x: (LEFT + 0.5) * CELL_W, y: (row + 0.75) * CELL_H });
-      wrap(parse(source.slice(2)), COLS - 2 * LEFT - 2).forEach((part) => addLine(part, 2));
+      letters.push({ ch: "-", type: "heading", line, column: 0, x: (left + 0.5) * CELL_W, y: (row + 0.75) * CELL_H });
+      wrap(parse(source.slice(2)), width - 2).forEach((part) => addLine(part, 2));
     } else {
-      wrap(parse(source), COLS - 2 * LEFT).forEach((part) => addLine(part));
+      wrap(parse(source), width).forEach((part) => addLine(part));
     }
   }
   return { letters: letters.filter(({ ch }) => ch !== " "), rows: row + 1 };
 }
 
-function drawText(letters) {
+function drawText(letters, { cols, nextRow }) {
+  const start = cols * CELL_W + 100; // just outside the picture
   return letters
     .map(({ ch, type, line, column, x, y }) => {
-      const distance = START - x;
+      const distance = start - x;
       const time = Math.sqrt((2 * distance) / GRAVITY).toFixed(3);
-      const delay = (0.2 + line * NEXT_ROW + column * NEXT_LETTER).toFixed(2);
+      const delay = (0.2 + line * nextRow + column * NEXT_LETTER).toFixed(2);
       const name = type && ` class="${type}"`;
       return `<text${name} x="${x}" y="${y.toFixed(1)}" style="--d:${distance}px;animation-duration:${time}s;animation-delay:${delay}s">${escape(ch)}</text>`;
     })
@@ -105,13 +108,13 @@ function drawText(letters) {
 
 // SVG images can't run scripts, so every strip layer is a small flipbook.
 // The layers turn their pages at different speeds, which hides the pattern.
-function drawStrips(rows) {
+function drawStrips(rows, { cols, side }) {
   const layers = HOLD.map((hold) => ({ hold, cells: [] }));
 
   for (let row = 0; row < rows; row++) {
-    for (let i = 0; i < SIDE; i++) {
-      for (const col of [i, COLS - 1 - i]) {
-        if (random() < i / SIDE) continue; // fewer letters closer to the text
+    for (let i = 0; i < side; i++) {
+      for (const col of [i, cols - 1 - i]) {
+        if (random() < i / side) continue; // fewer letters closer to the text
         pick(layers).cells.push({ x: (col + 0.5) * CELL_W, y: (row + 0.75) * CELL_H });
       }
     }
@@ -137,11 +140,12 @@ function drawStrips(rows) {
     .join("\n");
 }
 
-setSeed("banner");
-const { letters, rows } = layout();
-const height = rows * CELL_H;
+function draw(size) {
+  const { letters, rows } = layout(size);
+  const width = size.cols * CELL_W;
+  const height = rows * CELL_H;
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${height}" width="${WIDTH}" height="${height}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
 <style>
 text { font: 15px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospace; text-anchor: middle; fill: #c9d1d9 }
 .title { font-size: 30px; font-weight: 700; fill: #fff }
@@ -167,11 +171,15 @@ text { font: 15px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospac
 }
 </style>
 <rect width="100%" height="100%" rx="6" fill="#0d1117"/>
-${drawStrips(rows)}
+${drawStrips(rows, size)}
 <g class="letters">
-${drawText(letters)}
+${drawText(letters, size)}
 </g>
 </svg>
 `;
+}
 
-writeFileSync(here("banner.svg"), svg);
+for (const [name, size] of Object.entries(SIZES)) {
+  setSeed(name);
+  writeFileSync(here(name + ".svg"), draw(size));
+}
