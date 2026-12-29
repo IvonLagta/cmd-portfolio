@@ -1,4 +1,4 @@
-// Draws banner.svg from text.md.
+// Draws banner.svg and banner-phone.svg from text.md.
 // Letters fall in from the right, one after another along their own row,
 // and both side strips keep changing.
 // Run: bun make.mjs (or node make.mjs)
@@ -11,10 +11,12 @@ const TEXT = readFileSync(here("text.md"), "utf8").trim();
 const CELL_W = 9;
 const CELL_H = 21;
 
+// The text is drawn twice. Phones get fewer letters in a row, so the letters stay big enough to read.
 // cols: letters in a row, side: how many of them belong to a side strip, gap: empty ones next to it,
 // nextRow: seconds between two rows, uneven so the rows don't march in step
 const SIZES = {
   banner: { cols: 94, side: 10, gap: 2, nextRow: 0.17 },
+  "banner-phone": { cols: 42, side: 3, gap: 1, nextRow: 0.11 },
 };
 
 // The letters fall to the left, so that is where gravity points
