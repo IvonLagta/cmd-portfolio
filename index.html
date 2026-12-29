@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivan Lahuta</title>
+<style>
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; background: #0d1117; color: #c9d1d9; font: 15px "Cascadia Mono", Consolas, Menlo, monospace }
+/* small screens scroll sideways, otherwise the text gets too small to read */
+main { overflow-x: auto }
+img { display: block; width: 100%; min-width: 640px; max-width: 1100px; margin: auto }
+footer { display: flex; justify-content: center; align-items: center; gap: 24px; padding: 24px }
+button { font: inherit; color: inherit; background: none; border: 1px solid #3fb950; border-radius: 4px; padding: 6px 16px; cursor: pointer }
+button:hover { background: #1d4429 }
+a { color: #3fb950 }
+</style>
+</head>
+<body>
+<main>
+<img id="banner" src="banner.svg" alt="Green letters fall in from the right, row by row, and form Ivan's profile text">
+</main>
+<footer>
+<button id="again">Play again</button>
+<a href="https://github.com/IvonLagta">GitHub</a>
+</footer>
+<script>
+const banner = document.getElementById("banner");
+document.getElementById("again").addEventListener("click", () => {
+  banner.src = "banner.svg?" + Date.now(); // a new address starts the animation from zero
+});
+</script>
+</body>
+</html>
