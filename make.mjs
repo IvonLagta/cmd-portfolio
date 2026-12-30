@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 // My profile from top to bottom, one text file each
-const PAGE = ["banner", "profile/projects"];
+const PAGE = ["banner", "profile/projects", "profile/traveltrucks"];
 
 const CELL_W = 9;
 const CELL_H = 21;
@@ -36,13 +36,10 @@ const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 const here = (name) => new URL(name, import.meta.url);
 const pick = (list) => list[Math.floor(random() * list.length)];
 const escape = (ch) => ch.replace("&", "&amp;").replace("<", "&lt;");
+const paint = (words, type) => [...words].map((ch) => ({ ch, type }));
 
 // ** switches bold on and off, like in Markdown
-function parse(source) {
-  return source
-    .split("**")
-    .flatMap((part, i) => [...part].map((ch) => ({ ch, type: i % 2 ? "bold" : "" })));
-}
+const parse = (words) => words.split("**").flatMap((part, i) => paint(part, i % 2 ? "bold" : ""));
 
 function wrap(letters, width) {
   const lines = [];
@@ -85,12 +82,21 @@ function layout(text, { cols, side, gap }) {
       row += 2;
       line++;
     } else if (source.startsWith("## ")) {
-      addLine([...source.slice(3)].map((ch) => ({ ch, type: "heading" })));
+      addLine(paint(source.slice(3), "heading"));
     } else if (source.startsWith("- ")) {
       letters.push({ ch: "-", type: "heading", line, column: 0, x: (left + 0.5) * CELL_W, y: (row + 0.75) * CELL_H });
       wrap(parse(source.slice(2)), width - 2).forEach((part) => addLine(part, 2));
     } else {
-      wrap(parse(source), width).forEach((part) => addLine(part));
+      const [, words, link] = source.match(/^(.*?) ?(\[.+\])?$/);
+      const lines = wrap(words.startsWith("> ") ? paint(words.slice(2), "quiet") : parse(words), width);
+      if (link) {
+        // a [link] sits at the right edge of the last row, or of a new row if there is no room
+        const start = words ? width - link.length : 0;
+        if (lines.at(-1).length > start - 1 && words) lines.push([]);
+        const last = lines.pop();
+        lines.push([...last, ...paint(" ".repeat(start - last.length), ""), ...paint(link, "heading")]);
+      }
+      lines.forEach((part) => addLine(part));
     }
   }
   return { letters: letters.filter(({ ch }) => ch !== " "), rows: row + 1 };
@@ -154,6 +160,7 @@ text { font: 15px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospac
 .title { font-size: 30px; font-weight: 700; fill: #fff }
 .heading { font-weight: 700; fill: #3fb950 }
 .bold { font-weight: 700; fill: #fff }
+.quiet { fill: #8b949e }
 .dim { fill: #1d4429 }
 .mid { fill: #2a7d3e }
 .lit { fill: #56d364 }

@@ -4,6 +4,7 @@ text { font: 15px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospac
 .title { font-size: 30px; font-weight: 700; fill: #fff }
 .heading { font-weight: 700; fill: #3fb950 }
 .bold { font-weight: 700; fill: #fff }
+.quiet { fill: #8b949e }
 .dim { fill: #1d4429 }
 .mid { fill: #2a7d3e }
 .lit { fill: #56d364 }
