@@ -1,4 +1,4 @@
-// Draws banner.svg and banner-phone.svg from text.md.
+// Draws banner.svg and banner-phone.svg from banner.md.
 // Letters fall in from the right, one after another along their own row,
 // and both side strips keep changing.
 // Run: bun make.mjs (or node make.mjs)
@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const here = (name) => new URL(name, import.meta.url);
-const TEXT = readFileSync(here("text.md"), "utf8").trim();
+const TEXT = readFileSync(here("banner.md"), "utf8").trim();
 
 const CELL_W = 9;
 const CELL_H = 21;

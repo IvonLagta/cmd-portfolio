@@ -8,7 +8,7 @@ It is one animated SVG without any JavaScript inside, so it also works in a GitH
 
 ## Use your own text
 
-1. Change `text.md`. It understands `# title`, `## heading`, `- list` and `**bold**`. The title fits up to 17 letters.
+1. Change `banner.md`. It understands `# title`, `## heading`, `- list` and `**bold**`. The title fits up to 17 letters.
 2. Run `bun make.mjs` or `node make.mjs`.
 3. Add `banner.svg` to your README.
 
