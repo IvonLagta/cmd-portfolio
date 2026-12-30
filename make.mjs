@@ -58,7 +58,7 @@ function layout(text, { cols, side, gap }) {
   const left = side + gap;
   const width = cols - 2 * left;
   const letters = [];
-  let row = 1;
+  let row = 0;
   let line = 0;
 
   const addLine = (list, indent = 0) => {
@@ -70,7 +70,7 @@ function layout(text, { cols, side, gap }) {
     line++;
   };
 
-  for (const source of text.split(/\r?\n/)) {
+  for (const source of text.split("\n")) {
     if (source === "") {
       row++;
     } else if (source.startsWith("# ")) {
@@ -99,7 +99,7 @@ function layout(text, { cols, side, gap }) {
       lines.forEach((part) => addLine(part));
     }
   }
-  return { letters: letters.filter(({ ch }) => ch !== " "), rows: row + 1 };
+  return { letters: letters.filter(({ ch }) => ch !== " "), rows: row };
 }
 
 function drawText(letters, { cols, nextRow }) {
@@ -189,8 +189,16 @@ ${drawText(letters, size)}
 `;
 }
 
-for (const name of PAGE) {
-  const text = readFileSync(here(name + ".md"), "utf8").trim();
+const pictures = PAGE.flatMap((name) => {
+  const text = readFileSync(here(name + ".md"), "utf8").replaceAll("\r\n", "\n").trim();
+  // an empty line becomes an empty row: one above and one below every text
+  const rows = "\n" + text + "\n";
+  // a picture can only have one link, so the line with [code] becomes a second picture
+  const [live, code] = rows.split(/\n(?=.*\[code\]\n)/);
+  return code ? [{ name: name + "-live", text: live }, { name: name + "-code", text: code }] : [{ name, text: rows }];
+});
+
+for (const { name, text } of pictures) {
   for (const [end, size] of Object.entries(SIZES)) {
     setSeed(name + end);
     writeFileSync(here(name + end + ".svg"), draw(text, size));
