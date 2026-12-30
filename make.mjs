@@ -1,22 +1,22 @@
-// Draws banner.svg and banner-phone.svg from banner.md.
+// Draws the pictures of my GitHub profile from text files.
 // Letters fall in from the right, one after another along their own row,
 // and both side strips keep changing.
 // Run: bun make.mjs (or node make.mjs)
 
 import { readFileSync, writeFileSync } from "node:fs";
 
-const here = (name) => new URL(name, import.meta.url);
-const TEXT = readFileSync(here("banner.md"), "utf8").trim();
+// My profile from top to bottom, one text file each
+const PAGE = ["banner", "profile/projects"];
 
 const CELL_W = 9;
 const CELL_H = 21;
 
-// The text is drawn twice. Phones get fewer letters in a row, so the letters stay big enough to read.
+// Every picture is drawn twice. Phones get fewer letters in a row, so the letters stay big enough to read.
 // cols: letters in a row, side: how many of them belong to a side strip, gap: empty ones next to it,
 // nextRow: seconds between two rows, uneven so the rows don't march in step
 const SIZES = {
-  banner: { cols: 94, side: 10, gap: 2, nextRow: 0.17 },
-  "banner-phone": { cols: 42, side: 3, gap: 1, nextRow: 0.11 },
+  "": { cols: 94, side: 10, gap: 2, nextRow: 0.17 },
+  "-phone": { cols: 42, side: 3, gap: 1, nextRow: 0.11 },
 };
 
 // The letters fall to the left, so that is where gravity points
@@ -27,12 +27,13 @@ const SYMBOLS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/
 const FRAMES = 8;
 const HOLD = [0.25, 0.35, 0.45, 0.6, 0.8]; // seconds a letter stays before it changes
 
-// Math.random() would change the whole picture on every run.
+// Math.random() would change every picture on every run.
 // This one starts with the name of the picture, so git only shows real changes.
 let seed;
 const setSeed = (name) => (seed = [...name].reduce((sum, ch) => (sum * 31 + ch.charCodeAt(0)) % 2147483647, 7));
 const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 
+const here = (name) => new URL(name, import.meta.url);
 const pick = (list) => list[Math.floor(random() * list.length)];
 const escape = (ch) => ch.replace("&", "&amp;").replace("<", "&lt;");
 
@@ -56,7 +57,7 @@ function wrap(letters, width) {
 }
 
 // Works out where every letter ends up
-function layout({ cols, side, gap }) {
+function layout(text, { cols, side, gap }) {
   const left = side + gap;
   const width = cols - 2 * left;
   const letters = [];
@@ -72,7 +73,7 @@ function layout({ cols, side, gap }) {
     line++;
   };
 
-  for (const source of TEXT.split(/\r?\n/)) {
+  for (const source of text.split(/\r?\n/)) {
     if (source === "") {
       row++;
     } else if (source.startsWith("# ")) {
@@ -142,8 +143,8 @@ function drawStrips(rows, { cols, side }) {
     .join("\n");
 }
 
-function draw(size) {
-  const { letters, rows } = layout(size);
+function draw(text, size) {
+  const { letters, rows } = layout(text, size);
   const width = size.cols * CELL_W;
   const height = rows * CELL_H;
 
@@ -181,7 +182,10 @@ ${drawText(letters, size)}
 `;
 }
 
-for (const [name, size] of Object.entries(SIZES)) {
-  setSeed(name);
-  writeFileSync(here(name + ".svg"), draw(size));
+for (const name of PAGE) {
+  const text = readFileSync(here(name + ".md"), "utf8").trim();
+  for (const [end, size] of Object.entries(SIZES)) {
+    setSeed(name + end);
+    writeFileSync(here(name + end + ".svg"), draw(text, size));
+  }
 }
