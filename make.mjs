@@ -6,7 +6,14 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 // My profile from top to bottom, one text file each
-const PAGE = ["banner", "profile/projects", "profile/traveltrucks"];
+const PAGE = [
+  "banner",
+  "profile/projects",
+  "profile/traveltrucks",
+  "profile/expense-tracker",
+  "profile/artist-hub",
+  "profile/handmade-jewelry",
+];
 
 const CELL_W = 9;
 const CELL_H = 21;
