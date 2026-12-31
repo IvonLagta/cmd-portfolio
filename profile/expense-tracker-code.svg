@@ -24,7 +24,7 @@ text { font: 15px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospac
   .frame:first-child { opacity: 1 }
 }
 </style>
-<rect width="100%" height="100%" rx="6" fill="#0d1117"/>
+<rect y="-6" width="100%" height="54" rx="6" fill="#0d1117"/>
 <g>
 <g class="frame" style="animation-duration:2.00s;animation-delay:0.00s"><text class="mid" x="67.5 4.5" y="15.75 36.75">&amp;A</text></g>
 <g class="frame" style="animation-duration:2.00s;animation-delay:-0.25s"><text class="dim" x="67.5 4.5" y="15.75 36.75">3H</text></g>

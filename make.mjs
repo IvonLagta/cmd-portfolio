@@ -5,7 +5,8 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 
-// My profile from top to bottom, one text file each
+// My profile from top to bottom, one text file each.
+// The pictures touch each other in the README, so together they look like one.
 const PAGE = [
   "banner",
   "profile/projects",
@@ -156,10 +157,13 @@ function drawStrips(rows, { cols, side }) {
     .join("\n");
 }
 
-function draw(text, size) {
+function draw(text, size, first, last) {
   const { letters, rows } = layout(text, size);
   const width = size.cols * CELL_W;
   const height = rows * CELL_H;
+  // only the ends of the page have round corners, all others are pushed out of sight
+  const above = first ? 0 : 6;
+  const below = last ? 0 : 6;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
 <style>
@@ -187,7 +191,7 @@ text { font: 15px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospac
   .frame:first-child { opacity: 1 }
 }
 </style>
-<rect width="100%" height="100%" rx="6" fill="#0d1117"/>
+<rect y="${-above}" width="100%" height="${above + height + below}" rx="6" fill="#0d1117"/>
 ${drawStrips(rows, size)}
 <g class="letters">
 ${drawText(letters, size)}
@@ -196,18 +200,18 @@ ${drawText(letters, size)}
 `;
 }
 
-const pictures = PAGE.flatMap((name) => {
+const pictures = PAGE.flatMap((name, i) => {
   const text = readFileSync(here(name + ".md"), "utf8").replaceAll("\r\n", "\n").trim();
-  // an empty line becomes an empty row: one above and one below every text
-  const rows = "\n" + text + "\n";
+  // an empty line becomes an empty row: one above the whole page and one below every text
+  const rows = (i === 0 ? "\n" : "") + text + "\n";
   // a picture can only have one link, so the line with [code] becomes a second picture
   const [live, code] = rows.split(/\n(?=.*\[code\]\n)/);
   return code ? [{ name: name + "-live", text: live }, { name: name + "-code", text: code }] : [{ name, text: rows }];
 });
 
-for (const { name, text } of pictures) {
+pictures.forEach(({ name, text }, i) => {
   for (const [end, size] of Object.entries(SIZES)) {
     setSeed(name + end);
-    writeFileSync(here(name + end + ".svg"), draw(text, size));
+    writeFileSync(here(name + end + ".svg"), draw(text, size, i === 0, i === pictures.length - 1));
   }
-}
+});
