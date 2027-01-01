@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 63" width="846" height="63">
+<style>
+text { font: 15px "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospace; text-anchor: middle; fill: #c9d1d9 }
+.title { font-size: 30px; font-weight: 700; fill: #fff }
+.heading { font-weight: 700; fill: #3fb950 }
+.bold { font-weight: 700; fill: #fff }
+.quiet { fill: #8b949e }
+.dim { fill: #1d4429 }
+.mid { fill: #2a7d3e }
+.lit { fill: #56d364 }
+.letters text { stroke: #0d1117; stroke-width: 0; paint-order: stroke; animation: fall 1s cubic-bezier(.33, 0, .67, .33) both }
+.frame { opacity: 0; animation: flip 2s step-end infinite }
+@keyframes fall {
+  from { transform: translateX(var(--d)) }
+  from, 85% { fill: #7ee787 }
+  from, 97% { stroke-width: 9px }
+}
+@keyframes flip {
+  from { opacity: 1 }
+  12.5% { opacity: 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letters text, .frame { animation: none }
+  .frame:first-child { opacity: 1 }
+}
+</style>
+<rect y="-6" width="100%" height="69" rx="6" fill="#0d1117"/>
+<g>
+<g class="frame" style="animation-duration:2.00s;animation-delay:0.00s"><text class="dim" x="13.5 823.5 841.5 832.5" y="15.75 15.75 57.75 57.75">xsYw</text><text class="lit" x="787.5 796.5" y="15.75 36.75">*C</text></g>
+<g class="frame" style="animation-duration:2.00s;animation-delay:-0.25s"><text class="dim" x="13.5 787.5 796.5 841.5" y="15.75 15.75 36.75 57.75">/Q1_</text><text class="mid" x="823.5" y="15.75">n</text><text class="lit" x="832.5" y="57.75">R</text></g>
+<g class="frame" style="animation-duration:2.00s;animation-delay:-0.50s"><text class="dim" x="13.5 823.5 787.5 832.5" y="15.75 15.75 15.75 57.75">L8(L</text><text class="mid" x="796.5" y="36.75">}</text><text class="lit" x="841.5" y="57.75">Z</text></g>
+<g class="frame" style="animation-duration:2.00s;animation-delay:-0.75s"><text class="dim" x="13.5 823.5 796.5" y="15.75 15.75 36.75">3fG</text><text class="mid" x="787.5 841.5 832.5" y="15.75 57.75 57.75">)\[</text></g>
+<g class="frame" style="animation-duration:2.00s;animation-delay:-1.00s"><text class="dim" x="13.5 832.5" y="15.75 57.75">4b</text><text class="mid" x="796.5" y="36.75">M</text><text class="lit" x="823.5 787.5 841.5" y="15.75 15.75 57.75">KzK</text></g>
+<g class="frame" style="animation-duration:2.00s;animation-delay:-1.25s"><text class="dim" x="13.5 796.5" y="15.75 36.75">Nu</text><text class="mid" x="823.5 841.5 832.5" y="15.75 57.75 57.75">O_z</text><text class="lit" x="787.5" y="15.75">-</text></g>
+<g class="frame" style="animation-duration:2.00s;animation-delay:-1.50s"><text class="dim" x="796.5 841.5" y="36.75 57.75">b^</text><text class="mid" x="13.5 823.5 787.5 832.5" y="15.75 15.75 15.75 57.75">sEOa</text></g>
+<g class="frame" style="animation-duration:2.00s;animation-delay:-1.75s"><text class="dim" x="823.5 787.5 841.5 832.5" y="15.75 15.75 57.75 57.75">4Dt-</text><text class="mid" x="796.5" y="36.75">T</text><text class="lit" x="13.5" y="15.75">^</text></g>
+</g>
+<g>
+<g class="frame" style="animation-duration:2.80s;animation-delay:0.00s"><text class="lit" x="31.5 787.5" y="36.75 36.75">cC</text></g>
+<g class="frame" style="animation-duration:2.80s;animation-delay:-0.35s"><text class="dim" x="787.5" y="36.75">0</text><text class="mid" x="31.5" y="36.75">B</text></g>
+<g class="frame" style="animation-duration:2.80s;animation-delay:-0.70s"><text class="dim" x="31.5 787.5" y="36.75 36.75">?g</text></g>
+<g class="frame" style="animation-duration:2.80s;animation-delay:-1.05s"><text class="mid" x="31.5 787.5" y="36.75 36.75">{x</text></g>
+<g class="frame" style="animation-duration:2.80s;animation-delay:-1.40s"><text class="dim" x="31.5" y="36.75">r</text><text class="mid" x="787.5" y="36.75">V</text></g>
+<g class="frame" style="animation-duration:2.80s;animation-delay:-1.75s"><text class="lit" x="31.5 787.5" y="36.75 36.75">xj</text></g>
+<g class="frame" style="animation-duration:2.80s;animation-delay:-2.10s"><text class="mid" x="31.5" y="36.75">b</text><text class="lit" x="787.5" y="36.75">b</text></g>
+<g class="frame" style="animation-duration:2.80s;animation-delay:-2.45s"><text class="dim" x="787.5" y="36.75">#</text><text class="lit" x="31.5" y="36.75">2</text></g>
+</g>
+<g>
+<g class="frame" style="animation-duration:3.60s;animation-delay:0.00s"><text class="dim" x="40.5 22.5 796.5" y="15.75 36.75 57.75">1zi</text><text class="mid" x="22.5 814.5 832.5" y="15.75 15.75 36.75">sS1</text><text class="lit" x="823.5 13.5 76.5" y="36.75 57.75 57.75">yW7</text></g>
+<g class="frame" style="animation-duration:3.60s;animation-delay:-0.45s"><text class="dim" x="22.5 832.5 22.5 13.5 76.5" y="15.75 36.75 36.75 57.75 57.75">]OaIs</text><text class="mid" x="814.5" y="15.75">|</text><text class="lit" x="40.5 823.5 796.5" y="15.75 36.75 57.75">FgS</text></g>
+<g class="frame" style="animation-duration:3.60s;animation-delay:-0.90s"><text class="dim" x="814.5 40.5 832.5 22.5 823.5" y="15.75 15.75 36.75 36.75 36.75">w_)m:</text><text class="mid" x="22.5 13.5" y="15.75 57.75">li</text><text class="lit" x="796.5 76.5" y="57.75 57.75">}C</text></g>
+<g class="frame" style="animation-duration:3.60s;animation-delay:-1.35s"><text class="dim" x="22.5 814.5 40.5 13.5 76.5" y="15.75 15.75 15.75 57.75 57.75">Q{?+o</text><text class="mid" x="22.5" y="36.75">N</text><text class="lit" x="832.5 823.5 796.5" y="36.75 36.75 57.75">4|S</text></g>
+<g class="frame" style="animation-duration:3.60s;animation-delay:-1.80s"><text class="dim" x="22.5 40.5 832.5 22.5 13.5 76.5" y="15.75 15.75 36.75 36.75 57.75 57.75">?Ti\W}</text><text class="mid" x="814.5 823.5 796.5" y="15.75 36.75 57.75">!PX</text></g>
+<g class="frame" style="animation-duration:3.60s;animation-delay:-2.25s"><text class="dim" x="22.5 22.5 13.5 76.5" y="15.75 36.75 57.75 57.75">Y}{g</text><text class="mid" x="814.5 40.5 832.5 823.5 796.5" y="15.75 15.75 36.75 36.75 57.75">%ypeG</text></g>
+<g class="frame" style="animation-duration:3.60s;animation-delay:-2.70s"><text class="dim" x="22.5 814.5 832.5 823.5 796.5 76.5" y="15.75 15.75 36.75 36.75 57.75 57.75">A&lt;YS5R</text><text class="mid" x="13.5" y="57.75">></text><text class="lit" x="40.5 22.5" y="15.75 36.75">nQ</text></g>
+<g class="frame" style="animation-duration:3.60s;animation-delay:-3.15s"><text class="dim" x="814.5 40.5 22.5 76.5" y="15.75 15.75 36.75 57.75">QABL</text><text class="mid" x="22.5 832.5 823.5" y="15.75 36.75 36.75">F;/</text><text class="lit" x="13.5 796.5" y="57.75 57.75">oL</text></g>
+</g>
+<g>
+<g class="frame" style="animation-duration:4.80s;animation-delay:0.00s"><text class="dim" x="49.5 778.5 841.5 49.5 4.5 823.5 58.5" y="15.75 15.75 36.75 36.75 57.75 57.75 57.75">]9EZ]2K</text><text class="mid" x="814.5 805.5 778.5" y="36.75 36.75 57.75">pG&lt;</text><text class="lit" x="13.5" y="36.75">v</text></g>
+<g class="frame" style="animation-duration:4.80s;animation-delay:-0.60s"><text class="dim" x="49.5 778.5 841.5 58.5 778.5" y="15.75 15.75 36.75 57.75 57.75">em=Gh</text><text class="mid" x="13.5 814.5 49.5 4.5 823.5" y="36.75 36.75 36.75 57.75 57.75">bL|Nr</text><text class="lit" x="805.5" y="36.75">=</text></g>
+<g class="frame" style="animation-duration:4.80s;animation-delay:-1.20s"><text class="dim" x="778.5 841.5 13.5 814.5 49.5 58.5 778.5" y="15.75 36.75 36.75 36.75 36.75 57.75 57.75">TBMs)n=</text><text class="mid" x="49.5 4.5 823.5" y="15.75 57.75 57.75">SSj</text><text class="lit" x="805.5" y="36.75">j</text></g>
+<g class="frame" style="animation-duration:4.80s;animation-delay:-1.80s"><text class="dim" x="13.5 814.5 4.5 58.5 778.5" y="36.75 36.75 57.75 57.75 57.75">)%jMO</text><text class="mid" x="49.5 778.5 805.5 823.5" y="15.75 15.75 36.75 57.75">U:2_</text><text class="lit" x="841.5 49.5" y="36.75 36.75">f{</text></g>
+<g class="frame" style="animation-duration:4.80s;animation-delay:-2.40s"><text class="dim" x="49.5 778.5 841.5 13.5 823.5" y="15.75 15.75 36.75 36.75 57.75">!>l&lt;q</text><text class="mid" x="814.5 49.5 4.5 778.5" y="36.75 36.75 57.75 57.75">5W-w</text><text class="lit" x="805.5 58.5" y="36.75 57.75">mc</text></g>
+<g class="frame" style="animation-duration:4.80s;animation-delay:-3.00s"><text class="dim" x="778.5 841.5 814.5 805.5 49.5 823.5 778.5" y="15.75 36.75 36.75 36.75 36.75 57.75 57.75">V0f%o%:</text><text class="mid" x="13.5 4.5 58.5" y="36.75 57.75 57.75">K8C</text><text class="lit" x="49.5" y="15.75">:</text></g>
+<g class="frame" style="animation-duration:4.80s;animation-delay:-3.60s"><text class="dim" x="49.5 49.5 4.5 823.5 58.5 778.5" y="15.75 36.75 57.75 57.75 57.75 57.75">dH%cl+</text><text class="mid" x="778.5 841.5 814.5" y="15.75 36.75 36.75">[$g</text><text class="lit" x="13.5 805.5" y="36.75 36.75">*R</text></g>
+<g class="frame" style="animation-duration:4.80s;animation-delay:-4.20s"><text class="dim" x="4.5 823.5 778.5" y="57.75 57.75 57.75">&lt;my</text><text class="mid" x="49.5" y="15.75">n</text><text class="lit" x="778.5 841.5 13.5 814.5 805.5 49.5 58.5" y="15.75 36.75 36.75 36.75 36.75 36.75 57.75">N5Ve1WS</text></g>
+</g>
+<g>
+<g class="frame" style="animation-duration:6.40s;animation-delay:0.00s"><text class="dim" x="4.5 76.5" y="15.75 36.75">Uj</text><text class="mid" x="841.5 832.5 49.5" y="15.75 15.75 57.75">!f-</text><text class="lit" x="4.5" y="36.75">A</text></g>
+<g class="frame" style="animation-duration:6.40s;animation-delay:-0.80s"><text class="dim" x="4.5" y="36.75">j</text><text class="mid" x="841.5 832.5 76.5" y="15.75 15.75 36.75">&amp;_4</text><text class="lit" x="4.5 49.5" y="15.75 57.75">1:</text></g>
+<g class="frame" style="animation-duration:6.40s;animation-delay:-1.60s"><text class="dim" x="832.5 4.5 76.5" y="15.75 36.75 36.75">zGY</text><text class="mid" x="4.5 841.5" y="15.75 15.75">-0</text><text class="lit" x="49.5" y="57.75">:</text></g>
+<g class="frame" style="animation-duration:6.40s;animation-delay:-2.40s"><text class="dim" x="832.5 4.5 49.5" y="15.75 36.75 57.75">O+g</text><text class="mid" x="76.5" y="36.75">&lt;</text><text class="lit" x="4.5 841.5" y="15.75 15.75">xx</text></g>
+<g class="frame" style="animation-duration:6.40s;animation-delay:-3.20s"><text class="dim" x="4.5 841.5 832.5 76.5" y="15.75 15.75 15.75 36.75">\ox7</text><text class="lit" x="4.5 49.5" y="36.75 57.75">5V</text></g>
+<g class="frame" style="animation-duration:6.40s;animation-delay:-4.00s"><text class="dim" x="4.5 832.5 76.5 49.5" y="15.75 15.75 36.75 57.75">Os43</text><text class="mid" x="841.5 4.5" y="15.75 36.75">5w</text></g>
+<g class="frame" style="animation-duration:6.40s;animation-delay:-4.80s"><text class="dim" x="4.5 832.5" y="15.75 15.75">5l</text><text class="mid" x="76.5" y="36.75">X</text><text class="lit" x="841.5 4.5 49.5" y="15.75 36.75 57.75">Lp9</text></g>
+<g class="frame" style="animation-duration:6.40s;animation-delay:-5.60s"><text class="dim" x="832.5 4.5" y="15.75 36.75">|r</text><text class="mid" x="4.5 841.5 76.5" y="15.75 15.75 36.75">{?&lt;</text><text class="lit" x="49.5" y="57.75">+</text></g>
+</g>
+<g class="letters">
+<text class="heading" x="112.5" y="15.8" style="--d:833.5px;animation-duration:0.990s;animation-delay:0.20s">C</text>
+<text class="heading" x="121.5" y="15.8" style="--d:824.5px;animation-duration:0.985s;animation-delay:0.25s">o</text>
+<text class="heading" x="130.5" y="15.8" style="--d:815.5px;animation-duration:0.979s;animation-delay:0.30s">n</text>
+<text class="heading" x="139.5" y="15.8" style="--d:806.5px;animation-duration:0.974s;animation-delay:0.35s">t</text>
+<text class="heading" x="148.5" y="15.8" style="--d:797.5px;animation-duration:0.969s;animation-delay:0.40s">a</text>
+<text class="heading" x="157.5" y="15.8" style="--d:788.5px;animation-duration:0.963s;animation-delay:0.45s">c</text>
+<text class="heading" x="166.5" y="15.8" style="--d:779.5px;animation-duration:0.958s;animation-delay:0.50s">t</text>
+<text class="heading" x="112.5" y="36.8" style="--d:833.5px;animation-duration:0.990s;animation-delay:0.37s">[</text>
+<text class="heading" x="121.5" y="36.8" style="--d:824.5px;animation-duration:0.985s;animation-delay:0.42s">l</text>
+<text class="heading" x="130.5" y="36.8" style="--d:815.5px;animation-duration:0.979s;animation-delay:0.47s">i</text>
+<text class="heading" x="139.5" y="36.8" style="--d:806.5px;animation-duration:0.974s;animation-delay:0.52s">n</text>
+<text class="heading" x="148.5" y="36.8" style="--d:797.5px;animation-duration:0.969s;animation-delay:0.57s">k</text>
+<text class="heading" x="157.5" y="36.8" style="--d:788.5px;animation-duration:0.963s;animation-delay:0.62s">e</text>
+<text class="heading" x="166.5" y="36.8" style="--d:779.5px;animation-duration:0.958s;animation-delay:0.67s">d</text>
+<text class="heading" x="175.5" y="36.8" style="--d:770.5px;animation-duration:0.952s;animation-delay:0.72s">i</text>
+<text class="heading" x="184.5" y="36.8" style="--d:761.5px;animation-duration:0.947s;animation-delay:0.77s">n</text>
+<text class="heading" x="193.5" y="36.8" style="--d:752.5px;animation-duration:0.941s;animation-delay:0.82s">.</text>
+<text class="heading" x="202.5" y="36.8" style="--d:743.5px;animation-duration:0.935s;animation-delay:0.87s">c</text>
+<text class="heading" x="211.5" y="36.8" style="--d:734.5px;animation-duration:0.930s;animation-delay:0.92s">o</text>
+<text class="heading" x="220.5" y="36.8" style="--d:725.5px;animation-duration:0.924s;animation-delay:0.97s">m</text>
+<text class="heading" x="229.5" y="36.8" style="--d:716.5px;animation-duration:0.918s;animation-delay:1.02s">/</text>
+<text class="heading" x="238.5" y="36.8" style="--d:707.5px;animation-duration:0.912s;animation-delay:1.07s">i</text>
+<text class="heading" x="247.5" y="36.8" style="--d:698.5px;animation-duration:0.907s;animation-delay:1.12s">n</text>
+<text class="heading" x="256.5" y="36.8" style="--d:689.5px;animation-duration:0.901s;animation-delay:1.17s">/</text>
+<text class="heading" x="265.5" y="36.8" style="--d:680.5px;animation-duration:0.895s;animation-delay:1.22s">i</text>
+<text class="heading" x="274.5" y="36.8" style="--d:671.5px;animation-duration:0.889s;animation-delay:1.27s">v</text>
+<text class="heading" x="283.5" y="36.8" style="--d:662.5px;animation-duration:0.883s;animation-delay:1.32s">a</text>
+<text class="heading" x="292.5" y="36.8" style="--d:653.5px;animation-duration:0.877s;animation-delay:1.37s">n</text>
+<text class="heading" x="301.5" y="36.8" style="--d:644.5px;animation-duration:0.871s;animation-delay:1.42s">-</text>
+<text class="heading" x="310.5" y="36.8" style="--d:635.5px;animation-duration:0.865s;animation-delay:1.47s">l</text>
+<text class="heading" x="319.5" y="36.8" style="--d:626.5px;animation-duration:0.859s;animation-delay:1.52s">a</text>
+<text class="heading" x="328.5" y="36.8" style="--d:617.5px;animation-duration:0.852s;animation-delay:1.57s">h</text>
+<text class="heading" x="337.5" y="36.8" style="--d:608.5px;animation-duration:0.846s;animation-delay:1.62s">u</text>
+<text class="heading" x="346.5" y="36.8" style="--d:599.5px;animation-duration:0.840s;animation-delay:1.67s">t</text>
+<text class="heading" x="355.5" y="36.8" style="--d:590.5px;animation-duration:0.833s;animation-delay:1.72s">a</text>
+<text class="heading" x="364.5" y="36.8" style="--d:581.5px;animation-duration:0.827s;animation-delay:1.77s">]</text>
+</g>
+</svg>

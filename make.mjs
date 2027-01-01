@@ -14,6 +14,7 @@ const PAGE = [
   "profile/expense-tracker",
   "profile/artist-hub",
   "profile/handmade-jewelry",
+  "profile/contact",
 ];
 
 const CELL_W = 9;
